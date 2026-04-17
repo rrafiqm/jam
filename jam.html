@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seven Segment Clock</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+        color: #00ffcc;
+        font-family: "Courier New", monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      .clock {
+        font-size: clamp(40px, 10vw, 100px);
+        letter-spacing: 8px;
+        text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+      }
+
+      .date {
+        margin-top: 15px;
+        font-size: clamp(14px, 3vw, 24px);
+        color: #aaa;
+      }
+
+      /* Efek seven segment (simulasi glow LED) */
+      .segment {
+        display: inline-block;
+        min-width: 1ch;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="clock" class="clock"></div>
+      <div id="date" class="date"></div>
+    </div>
+
+    <script>
+      const clockEl = document.getElementById("clock");
+      const dateEl = document.getElementById("date");
+
+      const days = [
+        "Minggu",
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Kamis",
+        "Jumat",
+        "Sabtu",
+      ];
+      const months = [
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember",
+      ];
+
+      function updateClock() {
+        const now = new Date();
+
+        // Format 24 jam
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const seconds = String(now.getSeconds()).padStart(2, "0");
+
+        clockEl.textContent = `${hours}:${minutes}:${seconds}`;
+
+        // Format tanggal lengkap
+        const day = days[now.getDay()];
+        const date = now.getDate();
+        const month = months[now.getMonth()];
+        const year = now.getFullYear();
+
+        dateEl.textContent = `${day}, ${date} ${month} ${year}`;
+      }
+
+      setInterval(updateClock, 1000);
+      updateClock();
+    </script>
+  </body>
+</html>
